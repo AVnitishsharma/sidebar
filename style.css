@@ -1,0 +1,191 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  /* background-image: linear-gradient(to right, red,orange,yellow,green,blue,indigo,violet); */
+}
+body{
+  margin: 0;
+  padding: 0;
+  background-color: #111827; /* Dark background for the page */
+}
+
+#check{
+  /* display: none;
+  visibility: hidden;  */
+  appearance: none;
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  z-index: 2;
+  height: 35px;
+  width: 35px;
+  cursor: pointer;
+  
+}
+#uncheck{
+  /* display: none;
+  visibility: hidden;  */
+  appearance: none;
+  position: fixed;
+  top: 0px;
+  left: 200px;
+  z-index: 2;
+  height: 35px;
+  width: 35px;
+  cursor: pointer;
+  
+}
+.toggle{
+  /* background-color: red; */
+  height: 35px;
+  width: 35px;
+  border-radius: 10%;
+  position: fixed;
+  top: 10px;
+  left: 0px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 0;
+
+}
+.toggle .topline{
+  position: absolute;
+  height: 5px;
+  width: 30px;
+  top: 6px;
+  background-color: #00fb8e;
+  transform: rotate(0deg);
+  transition: all 0.3s ease;
+}
+.toggle .middleline{
+  position: absolute;
+  height: 5px;
+  width: 30px;
+  background-color: #00fb8e;
+  transform: rotate(0deg);
+  transition: all 0.3s ease;
+}
+.toggle .bottomline{
+  position: absolute;
+  height: 5px;
+  width: 30px;
+  top: -2px;
+  background-color: #00fb8e;
+  transform: rotate(0deg);
+  transition: all 0.3s ease;
+}
+
+#check:checked ~ .toggle .topline{
+  transform: rotate(45deg);
+  top: 0;
+}
+#check:checked ~ .toggle .middleline{
+  opacity: 0;
+}
+#check:checked ~ .toggle .bottomline{
+  transform: rotate(-45deg);
+  top: 0;
+
+}
+#check:checked ~ .sidebar{
+  transform: translateX(0);
+}
+#check:checked ~ .toggle{
+  transform: translateX(200px);
+}
+
+
+.sidebar{
+  height: 800px;
+  width: 200px;
+  background-color: #1f293b; /* Dark sidebar background */
+  position: fixed;
+  top: 0px;
+  left: 0;
+  transform: translateX(-200px);
+  transition: all 0.3s ease;
+  border: 3px solid #474242;
+}
+.logo-details{
+  height: 30px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  /* justify-content: center; */
+  position: relative;
+  top: 10px;
+}
+.logo-details i{
+  font-size: 50px;
+  color: #00fb8e; /* A nice blue for the icon */
+  height: 50px;
+  min-width: 80px;
+  text-align: center;
+  line-height: 50px;
+}
+.logo-details .logo_name{
+  font-size: 32px;
+  color: #69ecb3; /* Light text color */
+  font-weight: 800;
+}
+.linavnks{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  list-style: none;
+  margin-top: 20px;
+  padding: 0;
+}
+.linavnks li{
+  height: 50px;
+  width: 100%;
+  position: relative;
+  margin: 0 5px;
+  list-style: none;
+  line-height: 50px;
+}
+.linavnks li a{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  border-radius: 12px;
+}
+.linavnks li i{
+  /* min-width: 68px; */
+  font-size: 20px;
+  text-align: center;
+  color: #94a3b8; /* Muted light gray for link icons */
+  padding: 0;
+  margin: 0 10px 0 30px;
+  transition: color 0.4s ease;
+}
+.linavnks li a .link_name{
+  font-size: 18px;
+  font-weight: 400;
+  color: #94a3b8; /* Muted light gray for link text */
+  transition: color 0.4s ease;
+}
+
+/* Style for the active link and for when you hover over any link */
+.linavnks li a.active,
+.linavnks li a:hover {
+  background-color: #3b82f6; /* A bright blue for hover/active state */
+}
+
+/* Change text and icon color on active/hover for better contrast */
+.linavnks li a.active .link_name,
+.linavnks li a.active i,
+.linavnks li a:hover .link_name,
+.linavnks li a:hover i {
+  color: #ffffff;
+}
